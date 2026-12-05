@@ -1,6 +1,8 @@
 package net.nfmcpwr.EasyHome;
 
 import static android.app.admin.DevicePolicyManager.LOCK_TASK_FEATURE_NONE;
+import static android.content.pm.PackageManager.PERMISSION_DENIED;
+import static android.content.pm.PackageManager.PERMISSION_GRANTED;
 
 import android.Manifest;
 import android.app.ActivityManager;
@@ -10,7 +12,6 @@ import android.content.ComponentName;
 import android.content.Context;
 import android.content.Intent;
 import android.content.IntentFilter;
-import android.content.pm.PackageManager;
 import android.graphics.Color;
 import android.net.Uri;
 import android.os.BatteryManager;
@@ -21,6 +22,7 @@ import androidx.appcompat.app.AppCompatActivity;
 
 import android.os.Handler;
 import android.os.Looper;
+import android.telecom.TelecomManager;
 import android.telephony.TelephonyManager;
 import android.view.View;
 import android.widget.Button;
@@ -66,7 +68,14 @@ public class MainActivity extends AppCompatActivity
             if (Objects.equals(intent.getAction(), TelephonyManager.ACTION_PHONE_STATE_CHANGED) &&
                 Objects.equals(intent.getStringExtra(TelephonyManager.EXTRA_STATE), TelephonyManager.EXTRA_STATE_RINGING))
             {
-                stopLockTask();
+                TelecomManager telMgr = context.getSystemService(TelecomManager.class);
+                if (checkSelfPermission(Manifest.permission.READ_PHONE_STATE) == PERMISSION_DENIED){
+                    requestPermissions(new String[]{
+                            Manifest.permission.READ_PHONE_STATE
+                    }, 114514);
+                }
+
+                telMgr.showInCallScreen(false);
             }
         }
     };
@@ -78,11 +87,18 @@ public class MainActivity extends AppCompatActivity
         
         DevicePolicyManager dpm = getSystemService(DevicePolicyManager.class);
         ComponentName cpn = new ComponentName(this, DeviceOwnerReceiver.class);
-        
-        dpm.setLockTaskPackages(cpn, new String[]{
-            getPackageName()
-        });
-        
+
+        List<String> lockTaskPkgs = new ArrayList<String>();
+        lockTaskPkgs.add(getPackageName());
+        lockTaskPkgs.add("com.android.incallui");
+
+        TelecomManager telMgr = getSystemService(TelecomManager.class);
+        lockTaskPkgs.add(telMgr.getDefaultDialerPackage());
+        if (telMgr.getSystemDialerPackage() != null){
+            lockTaskPkgs.add(telMgr.getSystemDialerPackage());
+        }
+
+        dpm.setLockTaskPackages(cpn, lockTaskPkgs.toArray(new String[0]));
         dpm.setLockTaskFeatures(cpn, LOCK_TASK_FEATURE_NONE);
         
         try
@@ -107,7 +123,7 @@ public class MainActivity extends AppCompatActivity
         
         View.OnClickListener onclick = v ->
         {
-            if (checkSelfPermission(Manifest.permission.CALL_PHONE) == PackageManager.PERMISSION_GRANTED)
+            if (checkSelfPermission(Manifest.permission.CALL_PHONE) == PERMISSION_GRANTED)
             {
                 Intent i = new Intent(Intent.ACTION_CALL);
                 
