@@ -83,7 +83,7 @@
     <com.google.android.material.button.MaterialButton
         android:id="@+id/debug_clear_device_owner_button"
         android:layout_width="0dp"
-        android:layout_height="50dp"
+        android:layout_height="0dp"
         android:background="@android:color/transparent"
         android:backgroundTint="@android:color/transparent"
         android:text="@string/settings_debug_clear_device_owner_label"
