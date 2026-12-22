@@ -180,6 +180,7 @@ public class MainActivity extends AppCompatActivity
             
             if (10 <= count)
             {
+                this.count = 0;
                 startActivity(new Intent(getApplicationContext(), SettingsActivity.class));
             }
             
