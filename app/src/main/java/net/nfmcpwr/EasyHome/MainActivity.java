@@ -19,6 +19,9 @@ import android.os.Build;
 import android.os.Bundle;
 
 import androidx.appcompat.app.AppCompatActivity;
+import androidx.core.graphics.Insets;
+import androidx.core.view.ViewCompat;
+import androidx.core.view.WindowInsetsCompat;
 
 import android.os.Handler;
 import android.os.Looper;
@@ -69,12 +72,13 @@ public class MainActivity extends AppCompatActivity
                 Objects.equals(intent.getStringExtra(TelephonyManager.EXTRA_STATE), TelephonyManager.EXTRA_STATE_RINGING))
             {
                 TelecomManager telMgr = context.getSystemService(TelecomManager.class);
-                if (checkSelfPermission(Manifest.permission.READ_PHONE_STATE) == PERMISSION_DENIED){
+                if (checkSelfPermission(Manifest.permission.READ_PHONE_STATE) == PERMISSION_DENIED)
+                {
                     requestPermissions(new String[]{
-                            Manifest.permission.READ_PHONE_STATE
+                        Manifest.permission.READ_PHONE_STATE
                     }, 114514);
                 }
-
+                
                 telMgr.showInCallScreen(false);
             }
         }
@@ -87,17 +91,18 @@ public class MainActivity extends AppCompatActivity
         
         DevicePolicyManager dpm = getSystemService(DevicePolicyManager.class);
         ComponentName cpn = new ComponentName(this, DeviceOwnerReceiver.class);
-
+        
         List<String> lockTaskPkgs = new ArrayList<String>();
         lockTaskPkgs.add(getPackageName());
         lockTaskPkgs.add("com.android.incallui");
-
+        
         TelecomManager telMgr = getSystemService(TelecomManager.class);
         lockTaskPkgs.add(telMgr.getDefaultDialerPackage());
-        if (telMgr.getSystemDialerPackage() != null){
+        if (telMgr.getSystemDialerPackage() != null)
+        {
             lockTaskPkgs.add(telMgr.getSystemDialerPackage());
         }
-
+        
         dpm.setLockTaskPackages(cpn, lockTaskPkgs.toArray(new String[0]));
         dpm.setLockTaskFeatures(cpn, LOCK_TASK_FEATURE_NONE);
         
@@ -120,6 +125,14 @@ public class MainActivity extends AppCompatActivity
         }
         
         setContentView(R.layout.activity_main);
+        
+        ViewCompat.setOnApplyWindowInsetsListener(findViewById(R.id.main), (view, insets) ->
+        {
+            Insets i = insets.getInsets(WindowInsetsCompat.Type.systemBars() | WindowInsetsCompat.Type.displayCutout());
+            view.setPadding(i.left, i.top, i.right, i.bottom);
+            
+            return WindowInsetsCompat.CONSUMED;
+        });
         
         View.OnClickListener onclick = v ->
         {
