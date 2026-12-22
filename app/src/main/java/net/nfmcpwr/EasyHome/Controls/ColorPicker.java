@@ -1,4 +1,4 @@
-package net.nfmcpwr.EasyHome;
+package net.nfmcpwr.EasyHome.Controls;
 
 import android.content.Context;
 import android.content.res.TypedArray;
@@ -11,6 +11,8 @@ import android.widget.SeekBar;
 import android.widget.TextView;
 
 import androidx.constraintlayout.widget.ConstraintLayout;
+
+import net.nfmcpwr.EasyHome.R;
 
 public class ColorPicker extends ConstraintLayout
 {
@@ -232,5 +234,10 @@ public class ColorPicker extends ConstraintLayout
         double black = (lu + 0.05) / 0.05;
         
         this.previewText.setTextColor(Color.parseColor(black < white ? "#FFFFFF" : "#000000"));
+    }
+    
+    public String getColorString()
+    {
+        return this.colorString;
     }
 }

@@ -60,7 +60,7 @@
         app:layout_constraintEnd_toEndOf="parent"
         app:layout_constraintTop_toBottomOf="@+id/button1Text" />
 
-    <net.nfmcpwr.EasyHome.ColorPicker
+    <net.nfmcpwr.EasyHome.Controls.ColorPicker
         android:id="@+id/button1Color"
         android:layout_width="match_parent"
         android:layout_height="wrap_content"
@@ -69,7 +69,7 @@
         app:layout_constraintEnd_toEndOf="parent"
         app:layout_constraintTop_toBottomOf="@+id/button1TelNumber" />
 
-    <net.nfmcpwr.EasyHome.ColorPicker
+    <net.nfmcpwr.EasyHome.Controls.ColorPicker
         android:id="@+id/button1TextColor"
         android:layout_width="match_parent"
         android:layout_height="wrap_content"
@@ -120,7 +120,7 @@
         app:layout_constraintEnd_toEndOf="parent"
         app:layout_constraintTop_toBottomOf="@+id/button2Text" />
 
-    <net.nfmcpwr.EasyHome.ColorPicker
+    <net.nfmcpwr.EasyHome.Controls.ColorPicker
         android:id="@+id/button2Color"
         android:layout_width="match_parent"
         android:layout_height="wrap_content"
@@ -129,7 +129,7 @@
         app:layout_constraintEnd_toEndOf="parent"
         app:layout_constraintTop_toBottomOf="@+id/button2TelNumber" />
 
-    <net.nfmcpwr.EasyHome.ColorPicker
+    <net.nfmcpwr.EasyHome.Controls.ColorPicker
         android:id="@+id/button2TextColor"
         android:layout_width="match_parent"
         android:layout_height="wrap_content"
