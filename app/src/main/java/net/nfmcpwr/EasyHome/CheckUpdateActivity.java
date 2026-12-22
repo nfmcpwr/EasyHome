@@ -55,6 +55,9 @@ public class CheckUpdateActivity extends ComponentActivity
             this.skip = true;
         }
         
+        ProgressBar progressBar = findViewById(R.id.progressBar);
+        ImageButton prevButton = findViewById(R.id.prev_button);
+        
         Thread t = new Thread(() ->
         {
             if (!skip)
@@ -62,16 +65,20 @@ public class CheckUpdateActivity extends ComponentActivity
                 boolean result = CheckUpdate();
                 if (result)
                 {
-                    updateStatus.append("Update completed\n");
+                    runOnUiThread(() ->
+                    {
+                        updateStatus.append("Update completed\n");
+                    });
                 }
             }
             
-            ProgressBar progressBar = findViewById(R.id.progressBar);
-            progressBar.setVisibility(View.INVISIBLE);
-            
-            ImageButton prevButton = findViewById(R.id.prev_button);
-            prevButton.setVisibility(View.VISIBLE);
-            prevButton.setOnClickListener(view -> finish());
+            runOnUiThread(() ->
+            {
+                progressBar.setVisibility(View.INVISIBLE);
+                
+                prevButton.setVisibility(View.VISIBLE);
+                prevButton.setOnClickListener(view -> finish());
+            });
         });
         
         t.start();
@@ -79,16 +86,27 @@ public class CheckUpdateActivity extends ComponentActivity
     
     private boolean CheckUpdate()
     {
-        this.updateStatus.append("Checking update\n");
+        runOnUiThread(() ->
+        {
+            this.updateStatus.append("Checking update\n");
+        });
+        
         GitHubAPIResponse response = GitHubAPIResponse.GetLatestRelease();
         
         if (response.IsError)
         {
-            this.updateStatus.append(String.format("API request failed: %s\n", response.ErrorMessage));
+            runOnUiThread(() ->
+            {
+                this.updateStatus.append(String.format("API request failed: %s\n", response.ErrorMessage));
+            });
+            
             return false;
         }
         
-        this.updateStatus.append(String.format("Latest release: %s\n", response.Name));
+        runOnUiThread(() ->
+        {
+            this.updateStatus.append(String.format("Latest release: %s\n", response.Name));
+        });
         
         try
         {
@@ -96,7 +114,11 @@ public class CheckUpdateActivity extends ComponentActivity
             if (StringExtensionsKt.toVersion(response.Name, false)
                 .compareTo(StringExtensionsKt.toVersion(currentVersion, false)) <= 0)
             {
-                this.updateStatus.append("Latest version installed\n");
+                runOnUiThread(() ->
+                {
+                    this.updateStatus.append("Latest version installed\n");
+                });
+                
                 return false;
             }
         }

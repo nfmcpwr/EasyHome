@@ -52,15 +52,12 @@ public class GitHubAPIResponse
     
     public static GitHubAPIResponse GetLatestRelease()
     {
-        
-        OkHttpClient client = new OkHttpClient();
-        
         Request request = new Request.Builder()
             .url("https://api.github.com/repos/nfmcpwr/EasyHome/releases/latest")
             .get()
             .build();
         
-        try (Response response = client.newCall(request).execute())
+        try (Response response = Global.okHttpClient.newCall(request).execute())
         {
             if (response.isSuccessful())
             {
