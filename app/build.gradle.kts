@@ -15,8 +15,8 @@ android {
         applicationId = "net.nfmcpwr.EasyHome"
         minSdk = 29
         targetSdk = 36
-        versionCode = 106
-        versionName = "1.0.6"
+        versionCode = 1010
+        versionName = "1.0.10"
     }
     
     buildTypes {
