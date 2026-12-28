@@ -6,6 +6,7 @@ import android.os.Bundle;
 import android.widget.ImageButton;
 
 import androidx.activity.ComponentActivity;
+import androidx.activity.OnBackPressedCallback;
 import androidx.annotation.Nullable;
 import androidx.recyclerview.widget.LinearLayoutManager;
 import androidx.recyclerview.widget.RecyclerView;
@@ -32,6 +33,15 @@ public class AppLauncherActivity extends ComponentActivity
         prevButton.setOnClickListener(view ->
         {
             finish();
+        });
+        
+        getOnBackPressedDispatcher().addCallback(new OnBackPressedCallback(true)
+        {
+            @Override
+            public void handleOnBackPressed()
+            {
+                prevButton.callOnClick();
+            }
         });
     }
 }
